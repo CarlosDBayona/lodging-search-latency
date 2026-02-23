@@ -42,6 +42,22 @@ Métricas objetivo:
 - p95 < 800 ms
 - p99 < 1200 ms
 
+## Resultado del experimento
+
+Resultado medido con `k6 run k6/search-load.js` sobre la infraestructura local en Docker:
+
+- p50 = 5.01 ms
+- p95 = 9.68 ms
+- p99 = 16.6 ms
+- http_req_failed = 0.00%
+
+Conclusión:
+- Se cumple la meta de calidad `ASR CQ-D-01` (p95 < 800 ms).
+
+Observación de conectividad:
+- En logs de la aplicación se observó latencia de conexión a Redis de 7.54 ms (objetivo < 5 ms).
+- Esta desviación no impactó el objetivo principal de latencia de búsqueda en esta ejecución.
+
 ## Ejecución local (sin Docker)
 
 1. Copiar variables:
